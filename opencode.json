@@ -19,10 +19,26 @@
     }
   },
 
+  "mcp": {
+    "playwright-chrome": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chrome"
+      ],
+      "enabled": true,
+      "timeout": 120000
+    }
+  },
+
   "command": {
     "plan": {
       "description": "Create or update the project plan (PLAN.md)",
-      "agent": "plan"
+      "agent": "plan",
+      "template": "Create or update the project plan in PLAN.md."
     },
     "deploy": {
       "description": "Build Docker image and push to ghcr.io",
@@ -32,7 +48,7 @@
     "test-local": {
       "description": "Run docker compose up --build for local testing",
       "agent": "build",
-      "template": "Run docker compose up --build and verify the site works at http://localhost:8080"
+      "template": "Run docker compose up --build and verify the site works at http://localhost:3000"
     }
   }
 }
