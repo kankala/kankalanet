@@ -117,6 +117,8 @@ Expected Synology mapping:
 kankala.net -> localhost:3000 -> container:80
 ```
 
+For Synology Container Manager Project deployment, see [`SYNOLOGY.md`](./SYNOLOGY.md).
+
 The portfolio subdomain is intended to be served by a separate app/container:
 
 ```text

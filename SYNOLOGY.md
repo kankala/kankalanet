@@ -1,0 +1,117 @@
+# Synology Deployment
+
+This guide describes how to run `kankalanet` from Synology Container Manager using a Project.
+
+## Image
+
+```text
+ghcr.io/kankala/kankalanet:latest
+```
+
+The image is published by GitHub Actions on each push to `main`.
+
+## Prerequisites
+
+- Synology Container Manager is installed.
+- Synology can access `ghcr.io`.
+- If the GHCR package is private, Synology must be logged in to GHCR with a GitHub token that can read packages.
+- Host port `3000` is available.
+- Synology Reverse Proxy will handle HTTPS and certificates.
+
+## GHCR Login
+
+If the image is private, log in to GHCR from Synology SSH before creating the project:
+
+```bash
+docker login ghcr.io -u <github-username>
+```
+
+Use a GitHub token with `read:packages` permission as the password.
+
+Do not store the token in this repository or in project files.
+
+## Container Manager Project
+
+In Synology Container Manager:
+
+1. Open `Project`.
+2. Select `Create`.
+3. Set project name to `kankalanet`.
+4. Choose a project path such as `/volume1/docker/kankalanet`.
+5. Select `Create docker-compose.yml` or paste the compose content below.
+6. Start the project.
+
+## Project Compose
+
+Use this compose file in Synology Container Manager:
+
+```yaml
+services:
+  kankalanet:
+    image: ghcr.io/kankala/kankalanet:latest
+    container_name: kankalanet
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+```
+
+This runs nginx inside the container on port `80` and exposes it on Synology host port `3000`.
+
+## Reverse Proxy
+
+In Synology Control Panel, create or update the Reverse Proxy rule:
+
+```text
+Source protocol: HTTPS
+Source hostname: kankala.net
+Source port: 443
+
+Destination protocol: HTTP
+Destination hostname: 127.0.0.1
+Destination port: 3000
+```
+
+SSL certificates should be managed by Synology, not by the container.
+
+## Update Flow
+
+After a new image is pushed to GHCR:
+
+1. Open Container Manager.
+2. Go to `Project` -> `kankalanet`.
+3. Pull or update the image.
+4. Recreate/restart the project.
+
+If using SSH:
+
+```bash
+docker pull ghcr.io/kankala/kankalanet:latest
+```
+
+Then restart the Container Manager project.
+
+## Verification
+
+Check these URLs after starting the project:
+
+```text
+http://<synology-ip>:3000
+https://kankala.net
+```
+
+Expected behavior:
+
+- `/` returns the homepage.
+- Unknown paths fall back to the app shell.
+- `/favicon.svg` returns the SVG favicon.
+
+## Portfolio Subdomain
+
+`portfolio.kankala.net` should be deployed as a separate project/container later.
+
+Recommended mapping:
+
+```text
+kankala.net              -> 127.0.0.1:3000 -> kankalanet
+portfolio.kankala.net    -> 127.0.0.1:3001 -> portfolio app
+```
