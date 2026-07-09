@@ -105,6 +105,8 @@ ghcr.io/kankala/kankalanet:latest
 ghcr.io/kankala/kankalanet:<commit-sha>
 ```
 
+The GHCR package is public and published for both `linux/amd64` and `linux/arm64`.
+
 Production serving model:
 
 ```text

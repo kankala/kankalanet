@@ -7,7 +7,7 @@
 | GitHub | `github.com/kankala/kankalanet` |
 | 도메인 | `kankala.net` |
 | 컨테이너 이미지 | `ghcr.io/kankala/kankalanet` |
-| 이미지 공개 범위 | GHCR private, Synology에서 인증 후 pull |
+| 이미지 공개 범위 | GHCR public, Synology에서 인증 없이 pull |
 | Docker Hub | 사용하지 않음 |
 | 스택 | Vite + React + TypeScript 7 + vite-plugin-svgr |
 | 웹서버 | nginx, 컨테이너 내부 80 포트 |
@@ -24,14 +24,14 @@
 - `.dockerignore`도 생성한다. 불필요한 파일이 Docker build context에 포함되지 않도록 한다.
 - `docker-compose.yml`도 생성한다. 로컬 테스트와 Synology 실행 기준을 맞추기 위한 파일이다.
 - 이미지 저장소는 Docker Hub가 아니라 GHCR만 사용한다.
-- GHCR 이미지는 private으로 유지한다.
-- Synology는 GHCR 인증 후 `ghcr.io/kankala/kankalanet:latest`를 pull한다.
+- GHCR 이미지는 public으로 운영한다.
+- Synology는 인증 없이 `ghcr.io/kankala/kankalanet:latest`를 pull한다.
 - Synology 실행 포트는 `3000:80`으로 고정한다.
 
 흐름 요약:
 
 ```text
-Dockerfile -> GitHub Actions build -> GHCR private push -> Synology authenticated pull -> 3000:80 실행
+Dockerfile -> GitHub Actions build -> GHCR public push -> Synology pull -> 3000:80 실행
 ```
 
 ---
@@ -79,7 +79,7 @@ pnpm-debug.log*
 kankalanet/
 ├── .github/
 │   └── workflows/
-│       └── docker-publish.yml        # GitHub Actions: GHCR private image build & push
+│       └── docker-publish.yml        # GitHub Actions: GHCR public image build & push
 │
 ├── nginx/
 │   └── default.conf                  # 정적 서빙, SPA fallback, 캐시/압축/보안 헤더
@@ -336,7 +336,7 @@ Podman을 직접 사용하는 WSL 환경에서는 Docker Desktop 연동 대신 �
 
 ---
 
-## GitHub Actions - GHCR private 배포
+## GitHub Actions - GHCR public 배포
 
 Docker Hub는 사용하지 않고 GHCR만 사용한다.
 
@@ -383,17 +383,16 @@ jobs:
           cache-to: type=gha,mode=max
 ```
 
-Private GHCR 주의사항:
+GHCR public 주의사항:
 
 - GitHub Actions는 `GITHUB_TOKEN`으로 push 가능하다.
-- Synology에서 private image를 pull하려면 GHCR 인증이 필요하다.
-- 인증용 GitHub PAT는 최소 권한 원칙으로 `read:packages` 중심으로 발급한다.
-- Synology Container Manager 또는 SSH Docker login에서 `ghcr.io` 로그인 후 pull한다.
+- GHCR package visibility는 Git repository visibility와 별개다.
+- Synology에서 인증 없이 pull하려면 GitHub package `kankalanet` visibility가 public이어야 한다.
+- 이미지는 `linux/amd64`, `linux/arm64` 멀티아키텍처로 publish한다.
 
 Synology SSH 예시:
 
 ```bash
-docker login ghcr.io -u <github-username>
 docker pull ghcr.io/kankala/kankalanet:latest
 ```
 
@@ -404,9 +403,9 @@ docker pull ghcr.io/kankala/kankalanet:latest
 ```
 1. main 브랜치 push
        ↓
-2. GitHub Actions: Docker image build -> GHCR private push
+2. GitHub Actions: Docker image build -> GHCR public push
        ↓
-3. Synology Container Manager 또는 SSH에서 GHCR 인증
+3. Synology Container Manager 또는 SSH에서 image pull
        ↓
 4. ghcr.io/kankala/kankalanet:latest pull
        ↓
@@ -440,7 +439,7 @@ docker pull ghcr.io/kankala/kankalanet:latest
 | 14 | `npm run build`로 프론트 빌드 확인 |
 | 15 | `docker compose up --build` 후 `http://localhost:3000` 확인 |
 | 16 | GitHub push 후 Actions 성공 확인 |
-| 17 | Synology GHCR 인증 후 private image pull |
+| 17 | Synology에서 GHCR public image pull |
 | 18 | Synology Reverse Proxy를 `127.0.0.1:3000`으로 연결 |
 
 ---
@@ -455,7 +454,7 @@ docker pull ghcr.io/kankala/kankalanet:latest
 - Docker image build 성공
 - `docker compose up --build` 후 `http://localhost:3000` 접속 성공
 - 새로고침 및 임의 경로 접근 시 SPA fallback 정상 동작
-- Synology에서 GHCR private image pull 성공
+- Synology에서 GHCR public image pull 성공
 - `https://kankala.net` SSL 접속 성공
 - 모바일/데스크톱 반응형 확인
 - Lighthouse 기본 점검: performance, accessibility, SEO

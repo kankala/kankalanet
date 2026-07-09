@@ -21,67 +21,37 @@ ARM-based Synology models should pull the `linux/arm64` image from the same `lat
 
 - Synology Container Manager is installed.
 - Synology can access `ghcr.io`.
-- If the GHCR package is private, Synology must be logged in to GHCR with a GitHub token that can read packages.
+- The GHCR package `kankalanet` is public.
 - Host port `3000` is available.
 - Synology Reverse Proxy will handle HTTPS and certificates.
 
-## GHCR Login For Private Package
+## GHCR Visibility
 
 The GitHub repository visibility and GHCR package visibility are separate. A public repository can still have a private GHCR package.
 
-This project keeps the GHCR package private. Synology must authenticate to GHCR before it can pull `ghcr.io/kankala/kankalanet:latest`.
+This project uses a public GHCR package so Synology can pull without storing a GitHub token.
 
-Create a GitHub token with this minimum permission:
+GitHub package page:
 
 ```text
-read:packages
+https://github.com/users/kankala/packages/container/package/kankalanet
 ```
-
-If GitHub requires repository access for the package, also grant access to the `kankala/kankalanet` repository.
-
-### Option A: Container Manager Registry UI
-
-In Synology Container Manager:
-
-1. Open `Registry`.
-2. Add a registry for `ghcr.io`.
-3. Username: GitHub username, for example `kankala`.
-4. Password/token: GitHub token with `read:packages`.
-5. Pull `ghcr.io/kankala/kankalanet:latest`.
-
-### Option B: Synology SSH Login
-
-From Synology SSH:
-
-```bash
-docker login ghcr.io -u <github-username>
-```
-
-Use the GitHub token with `read:packages` permission as the password.
-
-If Synology uses root-owned Docker credentials for Container Manager, run the login as the same user/context that manages containers. On some DSM setups this means using `sudo`:
-
-```bash
-sudo docker login ghcr.io -u <github-username>
-```
-
-Do not store the token in this repository or in project files.
 
 ### Unauthorized Error
 
-If Container Manager shows this error, Synology is not authenticated to GHCR or the token cannot read the package:
+If Container Manager shows this error, the GHCR package is still private or the visibility change has not propagated yet:
 
 ```text
 Error response from daemon: Head "https://ghcr.io/v2/kankala/kankalanet/manifests/latest": unauthorized
 ```
 
-Fix it by logging in to GHCR on Synology with a token that has `read:packages` permission.
-
-If you intentionally want unauthenticated pulls later, make the GHCR package public in GitHub:
+Fix it by checking package visibility:
 
 ```text
 GitHub -> Packages -> kankalanet -> Package settings -> Change visibility -> Public
 ```
+
+Then remove any failed/cached image entry on Synology and pull again.
 
 ## Container Manager Project
 
