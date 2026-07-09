@@ -1,0 +1,16 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#071113"/>
+  <path d="M0 0H1200V630H0V0Z" fill="url(#grid)" opacity="0.22"/>
+  <circle cx="1000" cy="90" r="260" fill="#41FFD2" opacity="0.18"/>
+  <path d="M110 330C110 225.067 195.067 140 300 140C404.933 140 490 225.067 490 330C490 434.933 404.933 520 300 520" stroke="#41FFD2" stroke-width="34" stroke-linecap="round"/>
+  <path d="M300 210V330L380 410" stroke="#41FFD2" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="570" y="235" fill="#41FFD2" font-family="Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="8">KANKALA.NET</text>
+  <text x="570" y="330" fill="#F8FBFF" font-family="Arial, sans-serif" font-size="72" font-weight="900">박민재</text>
+  <text x="570" y="405" fill="#D8FFFA" font-family="Arial, sans-serif" font-size="40" font-weight="700">Golang Full-stack Developer</text>
+  <text x="570" y="465" fill="#B7C5CB" font-family="Arial, sans-serif" font-size="30">AI-assisted engineering · Infra · Industrial systems</text>
+  <defs>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="white" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>

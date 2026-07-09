@@ -9,7 +9,7 @@
 | 컨테이너 이미지 | `ghcr.io/kankala/kankalanet` |
 | 이미지 공개 범위 | GHCR private, Synology에서 인증 후 pull |
 | Docker Hub | 사용하지 않음 |
-| 스택 | Vite + React + TypeScript + vite-plugin-svgr |
+| 스택 | Vite + React + TypeScript 7 + vite-plugin-svgr |
 | 웹서버 | nginx, 컨테이너 내부 80 포트 |
 | Synology 포트 | 호스트 3000 -> 컨테이너 80 |
 | SSL | Synology Reverse Proxy / 인증서가 담당 |
@@ -85,9 +85,9 @@ kankalanet/
 │   └── default.conf                  # 정적 서빙, SPA fallback, 캐시/압축/보안 헤더
 │
 ├── public/
-│   ├── favicon.ico
+│   ├── favicon.svg
 │   ├── robots.txt
-│   └── og-image.png                  # SNS 공유용 이미지, 필요 시 추가
+│   └── og-image.svg                  # SNS 공유용 이미지
 │
 ├── src/
 │   ├── assets/                        # SVG 아이콘/일러스트 등
@@ -230,11 +230,49 @@ PLAN.md
 
 SVG 아이콘과 간단한 일러스트를 React 컴포넌트처럼 쓰기 위해 `vite-plugin-svgr`를 사용한다.
 
+TypeScript는 7.x를 기본으로 사용한다. TypeScript 7은 Go 기반 native compiler이며 `tsc`와 언어 서버 성능이 크게 개선되었으므로, 새 프로젝트인 이 저장소에는 초기 생성 시점부터 7.x 기준 설정을 적용한다.
+
+주의:
+
+- `typescript-eslint`처럼 TypeScript compiler API에 직접 의존하는 도구는 TypeScript 7 API 호환성을 확인한 뒤 도입한다.
+- 필요하면 TypeScript 6 호환 패키지(`@typescript/typescript6`)를 별도로 병행할 수 있지만, 초기 홈페이지 구현에는 기본 `typescript` 7.x만 사용한다.
+
 설치:
 
 ```bash
-npm install -D vite-plugin-svgr
+npm install -D typescript vite @vitejs/plugin-react vite-plugin-svgr
+npx tsc --version
 ```
+
+`tsconfig.app.json` 주요 기준:
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "rootDir": "./src",
+    "types": [],
+    "noUncheckedSideEffectImports": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}
+```
+
+TypeScript 7 호환 원칙:
+
+- `rootDir`는 `./src`로 명시한다.
+- `types`는 필요한 전역 타입만 명시하고, 기본은 빈 배열로 둔다.
+- `moduleResolution`은 `bundler`를 사용한다.
+- `baseUrl`은 사용하지 않는다. 경로 별칭이 필요하면 `paths`에 프로젝트 루트 기준 상대 경로를 직접 쓴다.
+- `target: es5`, `downlevelIteration`, `moduleResolution: node/node10`, `moduleResolution: classic`은 사용하지 않는다.
+- `esModuleInterop` 또는 `allowSyntheticDefaultImports`를 `false`로 설정하지 않는다.
 
 `vite.config.ts` 예시:
 
@@ -289,6 +327,11 @@ services:
 
 - `docker compose up --build`
 - 브라우저: `http://localhost:3000`
+
+Podman을 직접 사용하는 WSL 환경에서는 Docker Desktop 연동 대신 다음 흐름으로 동일하게 확인할 수 있다.
+
+- `podman build -t ghcr.io/kankala/kankalanet:local .`
+- `podman run --rm -p 3000:80 ghcr.io/kankala/kankalanet:local`
 
 ---
 
@@ -384,24 +427,28 @@ docker pull ghcr.io/kankala/kankalanet:latest
 | 2 | `.gitignore`를 Node/Vite 기준으로 교체 |
 | 3 | 임시 디렉토리에 `npm create vite@latest`로 React TS 프로젝트 생성 |
 | 4 | 생성된 Vite 파일을 현재 저장소 루트로 복사 |
-| 5 | `vite-plugin-svgr` 설치 및 `vite.config.ts` 설정 |
-| 6 | 이력서 기반 `App.tsx`, `App.css`, `index.css` 작성 |
-| 7 | SVG 아이콘/일러스트를 `src/assets/`에 배치 |
-| 8 | SEO meta, favicon, robots.txt 구성 |
-| 9 | `nginx/default.conf` 작성 |
-| 10 | `.dockerignore`, `Dockerfile`, `docker-compose.yml` 작성 |
-| 11 | `.github/workflows/docker-publish.yml` 작성 |
-| 12 | `npm run build`로 프론트 빌드 확인 |
-| 13 | `docker compose up --build` 후 `http://localhost:3000` 확인 |
-| 14 | GitHub push 후 Actions 성공 확인 |
-| 15 | Synology GHCR 인증 후 private image pull |
-| 16 | Synology Reverse Proxy를 `127.0.0.1:3000`으로 연결 |
+| 5 | TypeScript 7.x 버전 확인 및 `tsconfig.app.json`을 TS7 기준으로 정리 |
+| 6 | `vite-plugin-svgr` 설치 및 `vite.config.ts` 설정 |
+| 7 | 이력서 기반 `App.tsx`, `App.css`, `index.css` 작성 |
+| 8 | SVG 아이콘/일러스트를 `src/assets/`에 배치 |
+| 9 | SEO meta, favicon, robots.txt 구성 |
+| 10 | `nginx/default.conf` 작성 |
+| 11 | `.dockerignore`, `Dockerfile`, `docker-compose.yml` 작성 |
+| 12 | `.github/workflows/docker-publish.yml` 작성 |
+| 13 | `npx tsc --noEmit`로 타입 체크 확인 |
+| 14 | `npm run build`로 프론트 빌드 확인 |
+| 15 | `docker compose up --build` 후 `http://localhost:3000` 확인 |
+| 16 | GitHub push 후 Actions 성공 확인 |
+| 17 | Synology GHCR 인증 후 private image pull |
+| 18 | Synology Reverse Proxy를 `127.0.0.1:3000`으로 연결 |
 
 ---
 
 ## 검증 체크리스트
 
 - `npm install` 또는 `npm ci` 성공
+- `npx tsc --version`이 TypeScript 7.x를 출력
+- `npx tsc --noEmit` 성공
 - SVG를 `?react` import로 사용할 수 있는지 확인
 - `npm run build` 성공
 - Docker image build 성공
