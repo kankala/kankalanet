@@ -27,7 +27,15 @@ ARM-based Synology models should pull the `linux/arm64` image from the same `lat
 
 ## GHCR Login
 
-If the image is private, log in to GHCR from Synology SSH before creating the project:
+The GitHub repository visibility and GHCR package visibility are separate. A public repository can still have a private GHCR package.
+
+For a public homepage, the simplest deployment model is to make the GHCR package public in GitHub:
+
+```text
+GitHub -> Packages -> kankalanet -> Package settings -> Change visibility -> Public
+```
+
+If the image remains private, log in to GHCR from Synology SSH before creating the project:
 
 ```bash
 docker login ghcr.io -u <github-username>
@@ -36,6 +44,14 @@ docker login ghcr.io -u <github-username>
 Use a GitHub token with `read:packages` permission as the password.
 
 Do not store the token in this repository or in project files.
+
+If Container Manager shows this error, Synology is not authenticated to GHCR or the package is still private:
+
+```text
+Error response from daemon: Head "https://ghcr.io/v2/kankala/kankalanet/manifests/latest": unauthorized
+```
+
+Fix it by either making the GHCR package public or logging in to GHCR on Synology with a token that has `read:packages` permission.
 
 ## Container Manager Project
 
