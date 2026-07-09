@@ -120,6 +120,7 @@ kankalanet/
 - 포지션: AI 기반으로 개발 공수를 단축하는 1인 총괄 풀스택/Golang 개발자
 - 이메일: `kankala86@gmail.com`
 - 홈페이지: `https://kankala.net`
+- 포트폴리오: `https://portfolio.kankala.net` 별도 서브도메인으로 연결
 - 핵심 역량: Golang, React/TypeScript, Angular, Node.js, Docker, Kubernetes, AWS, Nginx, Prometheus/Grafana, MQTT, gRPC-Web, Modbus, Win32 API
 - 경력 요약: 총 12년, 1인 총괄 개발/인프라/SRE/산업 장비/웹 시스템 경험
 - 프로젝트 요약: 수력 검침 시스템, 자동차 검사기기, 해외 솔루션, 광선로 절체 모니터링, DID 광고 솔루션, ERP/통신판매 시스템
@@ -139,7 +140,7 @@ kankalanet/
 3. Skills: Backend, Frontend, Infra/DevOps, Protocol/Industrial, Desktop 분류
 4. Experience Highlights: 최근/핵심 경력 중심 요약
 5. Projects: 대표 프로젝트 카드 4~6개
-6. Contact: 이메일 링크, GitHub 링크, 필요 시 이력서 다운로드
+6. Contact: 이메일 링크, GitHub 링크, 포트폴리오 서브도메인 링크, 필요 시 이력서 다운로드
 
 SEO 기본값:
 
