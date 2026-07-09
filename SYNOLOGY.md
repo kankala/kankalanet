@@ -10,6 +10,13 @@ ghcr.io/kankala/kankalanet:latest
 
 The image is published by GitHub Actions on each push to `main`.
 
+Published platforms:
+
+- `linux/amd64`
+- `linux/arm64`
+
+ARM-based Synology models should pull the `linux/arm64` image from the same `latest` tag automatically.
+
 ## Prerequisites
 
 - Synology Container Manager is installed.
@@ -85,6 +92,13 @@ After a new image is pushed to GHCR:
 If using SSH:
 
 ```bash
+docker pull ghcr.io/kankala/kankalanet:latest
+```
+
+On ARM Synology, if an old amd64-only image was cached before multi-arch publishing, remove the old local image and pull again:
+
+```bash
+docker image rm ghcr.io/kankala/kankalanet:latest
 docker pull ghcr.io/kankala/kankalanet:latest
 ```
 
