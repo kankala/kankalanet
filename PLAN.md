@@ -340,55 +340,18 @@ Podman을 직접 사용하는 WSL 환경에서는 Docker Desktop 연동 대신 �
 
 Docker Hub는 사용하지 않고 GHCR만 사용한다.
 
-```yaml
-name: Build and Push Docker Image
+GitHub Actions 구조:
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: kankala/kankalanet
-
-jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: docker/setup-buildx-action@v3
-
-      - name: Login to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build and Push
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-```
+- `verify`: Node.js 22에서 의존성 감사, 빌드, Docker smoke 이미지, 서버·브라우저 테스트 실행
+- `build-and-push`: `linux/amd64`는 `ubuntu-latest`, `linux/arm64`는 `ubuntu-24.04-arm` 네이티브 러너에서 병렬 빌드
+- `merge-manifest`: 두 아키텍처 이미지를 하나의 `latest`와 `${{ github.sha }}` 매니페스트로 통합
 
 GHCR public 주의사항:
 
 - GitHub Actions는 `GITHUB_TOKEN`으로 push 가능하다.
 - GHCR package visibility는 Git repository visibility와 별개다.
 - Synology에서 인증 없이 pull하려면 GitHub package `kankalanet` visibility가 public이어야 한다.
-- 이미지는 `linux/amd64`, `linux/arm64` 멀티아키텍처로 publish한다.
+- 이미지는 `linux/amd64`, `linux/arm64` 네이티브 멀티아키텍처로 publish한다.
 
 Synology SSH 예시:
 
