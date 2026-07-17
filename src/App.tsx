@@ -1,7 +1,19 @@
-import './App.css'
-import CircuitMark from './assets/circuit-mark.svg?react'
+import React from 'react'
 
 const email = 'kankala86@gmail.com'
+
+function CircuitMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 420 420" fill="none" width="420" height="420">
+      <path d="M80 210C80 138.203 138.203 80 210 80C281.797 80 340 138.203 340 210C340 281.797 281.797 340 210 340" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
+      <path d="M210 130V210L265 265" stroke="currentColor" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M96 300H210" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
+      <circle cx="80" cy="300" r="18" fill="currentColor" />
+      <circle cx="210" cy="340" r="18" fill="currentColor" />
+      <circle cx="340" cy="210" r="18" fill="currentColor" />
+    </svg>
+  )
+}
 
 const trustSignals = [
   { value: '12년', label: '개발 및 운영 경험' },
