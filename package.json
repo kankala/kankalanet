@@ -22,10 +22,10 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@vitejs/plugin-react": "latest",
-    "puppeteer-core": "latest",
+    "puppeteer-core": "26.3.0",
     "tsx": "latest",
     "typescript": "next",
-    "vite": "latest",
+    "vite": "8.4.6",
     "vite-plugin-svgr": "latest"
   }
 }
