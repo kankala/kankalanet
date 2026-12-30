@@ -16,7 +16,7 @@ function CircuitMark() {
 }
 
 const trustSignals = [
-  { value: '12년', label: '개발 및 운영 경험' },
+  { value: '12년 6개월', label: '개발 및 운영 경험' },
   { value: 'End-to-end', label: '구현부터 배포까지' },
   { value: 'Ops-aware', label: '운영을 고려한 개발' },
 ]
@@ -88,10 +88,10 @@ function App() {
       <main id="main-content" tabIndex={-1}>
         <section className="hero" id="intro" aria-labelledby="hero-title">
           <div className="hero__content">
-            <p className="eyebrow">Full-stack / Golang / Operations</p>
+            <p className="eyebrow">Full-stack / Go · Java / Operations</p>
             <h1 id="hero-title">운영 가능한 결과물을 차분히 만드는 개발자</h1>
             <p className="hero__summary">
-              박민재입니다. 웹 서비스, 백엔드, 인프라 경험을 바탕으로 필요한 범위를 정리하고 안정적으로 실행하는 개발을 지향합니다.
+              박민재입니다. Go·Java 기반 백엔드와 웹 개발을 해왔습니다. 금융 서비스 개발부터 운영 시스템의 장애 분석까지, 배포 이후에도 안정적으로 쓰일 수 있는 결과물을 만듭니다.
             </p>
             <div className="hero__actions">
               <a className="button button--primary" href="https://portfolio.kankala.net" rel="noreferrer" target="_blank">
