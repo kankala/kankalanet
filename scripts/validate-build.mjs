@@ -12,14 +12,14 @@ check(!html.includes('<div id="root"></div>'), 'index.html was not prerendered.'
 check((html.match(/<h1\b/g) ?? []).length === 1, 'Prerendered HTML must contain exactly one h1.')
 check(html.includes('id="hero-title"'), 'Hero title element is missing.')
 check(html.includes('<link rel="canonical" href="https://kankala.net/"'), 'Canonical URL is missing or incorrect.')
-check(html.includes('<title>박민재 | Golang 풀스택 개발자</title>'), 'Search title is missing or incorrect.')
+check(html.includes('<title>Kankala Tech | 서버 운영·인프라 관리</title>'), 'Search title is missing or incorrect.')
 check(html.includes('name="description"'), 'Meta description is missing.')
-check(html.includes('<meta property="og:title" content="박민재 | Golang 풀스택 개발자"'), 'Open Graph title is inconsistent.')
+check(html.includes('<meta property="og:title" content="Kankala Tech | 서버 운영·인프라 관리"'), 'Open Graph title is inconsistent.')
 check(html.includes('<meta property="og:url" content="https://kankala.net/"'), 'Open Graph URL is inconsistent.')
 check(html.includes('<meta property="og:image:alt"'), 'Open Graph image alt is missing.')
 check(html.includes('<meta name="twitter:image:alt"'), 'Twitter image alt is missing.')
 check(html.includes('id="approach"'), 'Approach section is missing.')
-check(html.includes('id="principles"'), 'Principles section is missing.')
+check(html.includes('id="services"'), 'Services section is missing.')
 check(html.includes('id="contact"'), 'Contact section is missing.')
 
 const structuredData = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -27,9 +27,9 @@ check(structuredData.length === 1, 'Prerendered HTML must contain exactly one st
 for (const match of structuredData) {
   try {
     const schema = JSON.parse(match[1])
-    check(schema['@type'] === 'Person', 'Structured data must describe a Person.')
+    check(schema['@type'] === 'Organization', 'Structured data must describe an Organization.')
     check(schema.url === 'https://kankala.net/', 'Structured-data URL must match the canonical URL.')
-    check(schema.name === '박민재', 'Structured-data name must match.')
+    check(schema.name === 'Kankala Tech', 'Structured-data name must match.')
   } catch {
     failures.push('Structured data is not valid JSON.')
   }

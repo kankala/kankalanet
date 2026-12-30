@@ -5,9 +5,9 @@
   <path d="M110 330C110 225.067 195.067 140 300 140C404.933 140 490 225.067 490 330C490 434.933 404.933 520 300 520" stroke="#1F5EFF" stroke-width="34" stroke-linecap="round"/>
   <path d="M300 210V330L380 410" stroke="#1F5EFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="570" y="235" fill="#1F5EFF" font-family="Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="8">KANKALA.NET</text>
-  <text x="570" y="330" fill="#11213A" font-family="Arial, sans-serif" font-size="72" font-weight="900">박민재</text>
-  <text x="570" y="405" fill="#24405F" font-family="Arial, sans-serif" font-size="40" font-weight="700">Golang Full-stack Developer</text>
-  <text x="570" y="465" fill="#516179" font-family="Arial, sans-serif" font-size="30">Reliable delivery · Infra · Industrial systems</text>
+  <text x="570" y="330" fill="#11213A" font-family="Arial, sans-serif" font-size="72" font-weight="900">Kankala Tech</text>
+  <text x="570" y="405" fill="#24405F" font-family="Arial, sans-serif" font-size="42" font-weight="700">Server &amp; Infrastructure</text>
+  <text x="570" y="465" fill="#516179" font-family="Arial, sans-serif" font-size="32">Linux · AWS · Docker</text>
   <defs>
     <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
       <path d="M42 0H0V42" stroke="#182844" stroke-width="1"/>

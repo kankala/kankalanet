@@ -2,7 +2,9 @@
 
 `kankala.net` main homepage.
 
-This repository contains a small static React site for introducing Park Minjae as a full-stack / Golang developer. The site is designed as the public entry point for `kankala.net`, with links to GitHub and the separate portfolio subdomain.
+This repository contains the public site for Kankala Tech, a server operations and infrastructure management service. It explains the service scope and directs visitors to email inquiries and the separate career portfolio.
+
+The hero's infrastructure map is a demonstration, with no access to real server telemetry. Go WebAssembly calculates scenario progress after a visitor selects a simulation. To regenerate the checked-in browser module and matching Go runtime, run `sh scripts/build-simulation.sh` with Go 1.26. The site build uses the generated files without needing Go.
 
 ## Site
 

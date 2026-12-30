@@ -22,36 +22,55 @@ try {
     const initial = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       h1: document.querySelectorAll('h1').length,
-      sections: ['approach', 'principles', 'contact'].filter((id) => document.getElementById(id)).length,
+      sections: ['services', 'approach', 'contact'].filter((id) => document.getElementById(id)).length,
+      inquiryHref: document.querySelector('.contact-link')?.getAttribute('href'),
+      careerHref: [...document.querySelectorAll('.site-header nav a')].find((link) => link.textContent === '경력')?.href,
     }))
     if (initial.overflow > 1) failures.push(`${width}px document overflows by ${initial.overflow}px.`)
     if (initial.h1 !== 1) failures.push(`${width}px rendered ${initial.h1} h1 elements, expected 1.`)
     if (initial.sections !== 3) failures.push(`${width}px is missing a required section.`)
+    if (!initial.inquiryHref?.startsWith('mailto:')) failures.push(`${width}px is missing the email inquiry link.`)
+    if (initial.careerHref !== 'https://portfolio.kankala.net/') failures.push(`${width}px career navigation does not link to the portfolio.`)
 
     if (width === 320 || width === 390) {
       const mobileBar = await page.evaluate(() => {
         const bar = document.querySelector('.mobile-contact')
         if (!bar) return null
         const rect = bar.getBoundingClientRect()
-        return { display: getComputedStyle(bar).display, height: rect.height }
+        return { display: getComputedStyle(bar).display, height: rect.height, href: bar.getAttribute('href') }
       })
       if (!mobileBar || mobileBar.display === 'none') failures.push(`${width}px mobile CTA bar is not visible.`)
       if (mobileBar && mobileBar.height < 56) failures.push(`${width}px mobile CTA bar is too small: ${mobileBar.height}px.`)
+      if (mobileBar?.href !== '#contact') failures.push(`${width}px mobile CTA does not link to the inquiry section.`)
+    }
+
+    if (width === 390) {
+      const loadedOnEntry = await page.evaluate(() =>
+        performance.getEntriesByType('resource').some(({ name }) => name.endsWith('.wasm')),
+      )
+      if (loadedOnEntry) failures.push('The operations module loaded before interaction.')
+
+      const wasmResponse = page.waitForResponse((response) => response.url().endsWith('.wasm') && response.ok())
+      await page.click('.ops-demo__actions button[aria-pressed="false"]')
+      await wasmResponse
+      await page.waitForFunction(() =>
+        document.querySelector('.ops-demo__status')?.textContent === '배포 완료 · 새 버전이 요청을 처리합니다.',
+      )
     }
 
     if (width === 1440) {
       const sections = await page.evaluate(() => {
         const approach = document.getElementById('approach')
-        const principles = document.getElementById('principles')
+        const services = document.getElementById('services')
         const contact = document.getElementById('contact')
         return {
           approachTop: approach?.getBoundingClientRect().top ?? 0,
-          principlesTop: principles?.getBoundingClientRect().top ?? 0,
+          servicesTop: services?.getBoundingClientRect().top ?? 0,
           contactTop: contact?.getBoundingClientRect().top ?? 0,
         }
       })
-      if (sections.approachTop >= sections.principlesTop) failures.push('Approach section overlaps principles section.')
-      if (sections.principlesTop >= sections.contactTop) failures.push('Principles section overlaps contact section.')
+      if (sections.servicesTop >= sections.approachTop) failures.push('Services must appear before the approach section.')
+      if (sections.approachTop >= sections.contactTop) failures.push('Approach must appear before the inquiry section.')
     }
 
     await page.close()
